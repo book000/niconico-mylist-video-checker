@@ -131,59 +131,73 @@ async function main() {
   }
 
   const failedListIds: number[] = []
-  for (const listId of watchMyLists) {
-    let mylist: NicoNicoMyList
-    try {
-      mylist = await getMylist(listId)
-    } catch (error) {
-      logger.error(`❌ Failed to fetch MyList ${listId}`, error as Error)
-      failedListIds.push(listId)
-      continue
-    }
-    const isNewList = !Object.hasOwn(notified, mylist.id)
-    notified[mylist.id] ??= []
-    const newItems = mylist.items.filter(
-      (item: NicoNicoMyListItem) => !notified[mylist.id]?.includes(item.watchId)
-    )
-    if (newItems.length === 0) continue
-    logger.info(
-      `🆕 ${mylist.name} に ${newItems.length} 件の新しい動画が追加されました`
-    )
-
-    for (const item of newItems) {
-      logger.info(`🎥 ${item.title} (${item.duration}秒)`)
-      if (isNewList) {
-        notified[mylist.id]?.push(item.watchId)
+  try {
+    for (const listId of watchMyLists) {
+      let mylist: NicoNicoMyList
+      try {
+        mylist = await getMylist(listId)
+      } catch (error) {
+        logger.error(`❌ Failed to fetch MyList ${listId}`, error as Error)
+        failedListIds.push(listId)
         continue
       }
-      await discord.sendMessage({
-        embeds: [
-          {
-            title: `${item.title} (${item.duration}秒)`,
-            url: `https://www.nicovideo.jp/watch/${item.watchId}`,
-            color: 0x00_ff_00,
-            fields: [
-              {
-                name: 'タイトル',
-                value: item.title,
-                inline: true,
-              },
-              {
-                name: '動画長',
-                value: `${item.duration}秒`,
-                inline: true,
-              },
-              {
-                name: '投稿者',
-                value: item.ownerName,
-                inline: true,
-              },
-            ],
-          },
-        ],
-      })
-      notified[mylist.id]?.push(item.watchId)
+      const isNewList = !Object.hasOwn(notified, mylist.id)
+      notified[mylist.id] ??= []
+      const newItems = mylist.items.filter(
+        (item: NicoNicoMyListItem) =>
+          !notified[mylist.id]?.includes(item.watchId)
+      )
+      if (newItems.length === 0) continue
+      logger.info(
+        `🆕 ${mylist.name} に ${newItems.length} 件の新しい動画が追加されました`
+      )
+
+      for (const item of newItems) {
+        logger.info(`🎥 ${item.title} (${item.duration}秒)`)
+        if (isNewList) {
+          notified[mylist.id]?.push(item.watchId)
+          continue
+        }
+        await discord.sendMessage({
+          embeds: [
+            {
+              title: `${item.title} (${item.duration}秒)`,
+              url: `https://www.nicovideo.jp/watch/${item.watchId}`,
+              color: 0x00_ff_00,
+              fields: [
+                {
+                  name: 'タイトル',
+                  value: item.title,
+                  inline: true,
+                },
+                {
+                  name: '動画長',
+                  value: `${item.duration}秒`,
+                  inline: true,
+                },
+                {
+                  name: '投稿者',
+                  value: item.ownerName,
+                  inline: true,
+                },
+              ],
+            },
+          ],
+        })
+        notified[mylist.id]?.push(item.watchId)
+      }
     }
+  } catch (error) {
+    // Keep videos already notified in this run so a failed send does not re-announce them next run.
+    try {
+      writeFileAtomic(mylistPath, JSON.stringify(notified))
+    } catch (writeError) {
+      logger.error(
+        `❌ Failed to write notification state ${mylistPath}`,
+        writeError as Error
+      )
+    }
+    throw error
   }
   writeFileAtomic(mylistPath, JSON.stringify(notified))
   if (failedListIds.length === 0) return
