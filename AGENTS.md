@@ -36,7 +36,7 @@ There is no test framework. Node.js is pinned in `.node-version` and pnpm in `pa
 
 - `data/config.json` (or `$CONFIG_PATH`): Discord settings. Read through `ConfigFramework` from `@book000/node-utils`.
 - `watch-my-lists.json` (or `$WATCH_MY_LISTS_PATH`): JSON array of MyList IDs. A missing file is an error (exit code 1).
-- `mylist.json` (or `$MY_LIST_PATH`): `{ "<mylistId>": ["<watchId>", ...] }`, the notified videos. If it does not exist, the run is in init mode: videos are recorded but no Discord message is sent. It is written once at the end of a run.
+- `mylist.json` (or `$MY_LIST_PATH`): `{ "<mylistId>": ["<watchId>", ...] }`, the notified videos. If it does not exist, the run is in init mode: videos are recorded but no Discord message is sent. It is written at the end of a run, and also when a Discord error aborts the run, so videos already notified are kept.
 - Only `data/` is git-ignored. When running locally, `watch-my-lists.json` and `mylist.json` default to the repository root and are not ignored, so never commit them or any Discord token or webhook URL (in Docker they live under `/data`).
 
 ## Conventions
