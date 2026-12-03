@@ -27,7 +27,7 @@
   },
   "devDependencies": {
     "@book000/eslint-config": "1.17.17",
-    "@book000/node-utils": "1.26.59",
+    "@book000/node-utils": "1.27.0",
     "@types/node": "26.6.11",
     "eslint": "10.16.0",
     "eslint-config-standard": "17.1.0",

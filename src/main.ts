@@ -1,10 +1,9 @@
 import fs from 'node:fs'
-import { Discord, Logger } from '@book000/node-utils'
+import { Discord, Logger, writeFileAtomicSync } from '@book000/node-utils'
 import { NicoNicoMyList } from './models/niconico-mylist'
 import { NicoNicoMyListItem } from './models/niconico-mylistitem'
 import { NMVCConfiguration } from './config'
 import { NicoNicoMyListResponse } from './models/response'
-import { writeFileAtomic } from './write-file-atomic'
 
 const REQUEST_TIMEOUT_MS = 30_000
 const LIST_TIMEOUT_MS = 120_000
@@ -190,7 +189,7 @@ async function main() {
   } catch (error) {
     // Keep videos already notified in this run so a failed send does not re-announce them next run.
     try {
-      writeFileAtomic(mylistPath, JSON.stringify(notified))
+      writeFileAtomicSync(mylistPath, JSON.stringify(notified), { fsync: true })
     } catch (writeError) {
       logger.error(
         `❌ Failed to write notification state ${mylistPath}`,
@@ -199,7 +198,7 @@ async function main() {
     }
     throw error
   }
-  writeFileAtomic(mylistPath, JSON.stringify(notified))
+  writeFileAtomicSync(mylistPath, JSON.stringify(notified), { fsync: true })
   if (failedListIds.length === 0) return
 
   logger.error(
