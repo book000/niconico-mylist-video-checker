@@ -1,0 +1,39 @@
+{
+  "meta": {
+    "status": 200
+  },
+  "data": {
+    "mylist": {
+      "id": 1001,
+      "name": "Test list",
+      "description": "A list for tests",
+      "decoratedDescriptionHtml": "A list for tests",
+      "defaultSortKey": "addedAt",
+      "defaultSortOrder": "desc",
+      "items": [
+        {
+          "itemId": 9001,
+          "watchId": "sm1",
+          "description": "",
+          "decoratedDescriptionHtml": "",
+          "addedAt": "2026-01-01T00:00:00+09:00",
+          "status": "public"
+        }
+      ],
+      "totalItemCount": 3,
+      "hasNext": false,
+      "isPublic": true,
+      "owner": {
+        "ownerType": "user",
+        "type": "user",
+        "visibility": "visible",
+        "id": "owner-1",
+        "name": "Owner 1",
+        "iconUrl": "https://example.invalid/icon/1.jpg"
+      },
+      "hasInvisibleItems": false,
+      "followerCount": 0,
+      "isFollowing": false
+    }
+  }
+}

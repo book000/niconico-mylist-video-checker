@@ -1,0 +1,119 @@
+{
+  "meta": {
+    "status": 200
+  },
+  "data": {
+    "mylist": {
+      "id": 1001,
+      "name": "Test list",
+      "description": "A list for tests",
+      "decoratedDescriptionHtml": "A list for tests",
+      "defaultSortKey": "addedAt",
+      "defaultSortOrder": "desc",
+      "items": [
+        {
+          "itemId": 9001,
+          "watchId": "sm1",
+          "description": "",
+          "decoratedDescriptionHtml": "",
+          "addedAt": "2026-01-01T00:00:00+09:00",
+          "status": "public",
+          "video": {
+            "type": "essential",
+            "id": "sm1",
+            "title": "First video",
+            "registeredAt": "2025-12-31T00:00:00+09:00",
+            "count": {
+              "view": 100,
+              "comment": 10,
+              "mylist": 5,
+              "like": 3
+            },
+            "thumbnail": {
+              "url": "https://example.invalid/thumb/1.jpg",
+              "middleUrl": "https://example.invalid/thumb/1.M.jpg",
+              "largeUrl": "https://example.invalid/thumb/1.L.jpg",
+              "listingUrl": "https://example.invalid/thumb/1.listing.jpg",
+              "nHdUrl": "https://example.invalid/thumb/1.nhd.jpg"
+            },
+            "duration": 120,
+            "shortDescription": "",
+            "latestCommentSummary": "",
+            "isChannelVideo": false,
+            "isPaymentRequired": false,
+            "playbackPosition": null,
+            "owner": {
+              "ownerType": "user",
+              "type": "user",
+              "visibility": "visible",
+              "id": "owner-1",
+              "name": "Owner 1",
+              "iconUrl": "https://example.invalid/icon/1.jpg"
+            },
+            "requireSensitiveMasking": false,
+            "videoLive": null,
+            "isMuted": false
+          }
+        },
+        {
+          "itemId": 9002,
+          "watchId": "sm2",
+          "description": "",
+          "decoratedDescriptionHtml": "",
+          "addedAt": "2026-01-01T00:00:00+09:00",
+          "status": "public",
+          "video": {
+            "type": "essential",
+            "id": "sm2",
+            "title": "Second video",
+            "registeredAt": "2025-12-31T00:00:00+09:00",
+            "count": {
+              "view": 100,
+              "comment": 10,
+              "mylist": 5,
+              "like": 3
+            },
+            "thumbnail": {
+              "url": "https://example.invalid/thumb/2.jpg",
+              "middleUrl": "https://example.invalid/thumb/2.M.jpg",
+              "largeUrl": "https://example.invalid/thumb/2.L.jpg",
+              "listingUrl": "https://example.invalid/thumb/2.listing.jpg",
+              "nHdUrl": "https://example.invalid/thumb/2.nhd.jpg"
+            },
+            "duration": 65,
+            "shortDescription": "",
+            "latestCommentSummary": "",
+            "isChannelVideo": false,
+            "isPaymentRequired": false,
+            "playbackPosition": null,
+            "owner": {
+              "ownerType": "user",
+              "type": "user",
+              "visibility": "visible",
+              "id": "owner-2",
+              "name": "Owner 2",
+              "iconUrl": "https://example.invalid/icon/2.jpg"
+            },
+            "requireSensitiveMasking": false,
+            "videoLive": null,
+            "isMuted": false
+          }
+        }
+      ],
+      "totalItemCount": 3,
+      "hasNext": true,
+      "isPublic": true,
+      "owner": {
+        "ownerType": "user",
+        "type": "user",
+        "visibility": "visible",
+        "id": "owner-1",
+        "name": "Owner 1",
+        "iconUrl": "https://example.invalid/icon/1.jpg"
+      },
+      "hasInvisibleItems": false,
+      "followerCount": 0,
+      "isFollowing": false
+    }
+  }
+}
