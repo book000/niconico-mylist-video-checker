@@ -1,0 +1,75 @@
+{
+  "meta": {
+    "status": 200
+  },
+  "data": {
+    "mylist": {
+      "id": 1001,
+      "name": "Test list",
+      "description": "A list for tests",
+      "decoratedDescriptionHtml": "A list for tests",
+      "defaultSortKey": "addedAt",
+      "defaultSortOrder": "desc",
+      "items": [
+        {
+          "itemId": 9003,
+          "watchId": "sm3",
+          "description": "",
+          "decoratedDescriptionHtml": "",
+          "addedAt": "2026-01-01T00:00:00+09:00",
+          "status": "public",
+          "video": {
+            "type": "essential",
+            "id": "sm3",
+            "title": "Third video",
+            "registeredAt": "2025-12-31T00:00:00+09:00",
+            "count": {
+              "view": 100,
+              "comment": 10,
+              "mylist": 5,
+              "like": 3
+            },
+            "thumbnail": {
+              "url": "https://example.invalid/thumb/3.jpg",
+              "middleUrl": "https://example.invalid/thumb/3.M.jpg",
+              "largeUrl": "https://example.invalid/thumb/3.L.jpg",
+              "listingUrl": "https://example.invalid/thumb/3.listing.jpg",
+              "nHdUrl": "https://example.invalid/thumb/3.nhd.jpg"
+            },
+            "duration": 300,
+            "shortDescription": "",
+            "latestCommentSummary": "",
+            "isChannelVideo": false,
+            "isPaymentRequired": false,
+            "playbackPosition": null,
+            "owner": {
+              "ownerType": "user",
+              "type": "user",
+              "visibility": "visible",
+              "id": "owner-1",
+              "name": "Owner 1",
+              "iconUrl": "https://example.invalid/icon/1.jpg"
+            },
+            "requireSensitiveMasking": false,
+            "videoLive": null,
+            "isMuted": false
+          }
+        }
+      ],
+      "totalItemCount": 3,
+      "hasNext": false,
+      "isPublic": true,
+      "owner": {
+        "ownerType": "user",
+        "type": "user",
+        "visibility": "visible",
+        "id": "owner-1",
+        "name": "Owner 1",
+        "iconUrl": "https://example.invalid/icon/1.jpg"
+      },
+      "hasInvisibleItems": false,
+      "followerCount": 0,
+      "isFollowing": false
+    }
+  }
+}

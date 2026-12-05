@@ -5,7 +5,7 @@ Read `AGENTS.md` at the repository root first; it is the source of truth for str
 ## Language
 
 Write review comments, and expect all deliverables (code comments, docs, commit messages, PR text), in English.
-Runtime log and error messages are English too; the Japanese Discord embed text and info logs in `src/main.ts` are intentional.
+Runtime log and error messages are English too; the Japanese Discord embed text and info logs in `src/checker.ts` are intentional.
 
 ## Review checklist
 

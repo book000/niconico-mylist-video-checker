@@ -5,7 +5,7 @@ Guidance for AI coding agents and contributors. `CLAUDE.md` imports this file, a
 ## Language
 
 - All deliverables are written in **English**: commit messages, PR/Issue titles and bodies, review comments, code comments and docstrings, and documentation (`README.md`, `AGENTS.md`, etc.).
-- Exceptions (keep as is): the Japanese strings in the Discord embed and info logs in `src/main.ts` (user-visible output), `README-ja.md` (an intentional Japanese translation of `README.md`; update both together), quotations, technical identifiers, generated files, and external source text.
+- Exceptions (keep as is): the Japanese strings in the Discord embed and info logs in `src/checker.ts` (user-visible output), `README-ja.md` (an intentional Japanese translation of `README.md`; update both together), quotations, technical identifiers, generated files, and external source text.
 - Runtime messages (logs, errors) are English.
 - Do not rewrite Git history to change the language of past commits.
 
@@ -21,15 +21,18 @@ pnpm start         # run src/main.ts once with tsx
 pnpm dev           # same, with tsx watch
 pnpm lint          # prettier --check src + eslint + tsc
 pnpm fix           # prettier --write src + eslint --fix
+pnpm test          # vitest run with coverage; thresholds are enforced
 ```
 
-There is no test framework. Node.js is pinned in `.node-version` and pnpm in `package.json`. CI (`.github/workflows/nodejs-ci-pnpm.yml`) uses the reusable workflow from `book000/templates`.
+The test framework is Vitest. Node.js is pinned in `.node-version` and pnpm in `package.json`. CI (`.github/workflows/nodejs-ci-pnpm.yml`) uses the reusable workflow from `book000/templates`.
 
 ## Structure
 
-- `src/main.ts`: everything runs here: `getMylist()` fetches one MyList and follows `hasNext` recursively (page size 100), then `main()` diffs against the state file, sends Discord messages, and writes the state.
+- `src/main.ts`: the entrypoint. It runs `checkMyLists()` and calls `process.exit(1)` on error.
+- `src/checker.ts`: `getMylist()` fetches one MyList and follows `hasNext` recursively (page size 100), then `checkMyLists()` diffs against the state file, sends Discord messages, and writes the state.
 - `src/config.ts`: `NMVCConfiguration` validates `data/config.json` (`discord.token` + `discord.channelId`, or `discord.webhookUrl`).
 - `src/models/`: `NicoNicoMyList`, `NicoNicoMyListItem`, and the API response types (`response.ts`).
+- `test/`: Vitest tests (`*.test.ts`), synthetic MyList API responses in `test/fixtures/`, helpers in `test/helpers.ts`, and `test/setup.ts`, which makes any unstubbed `fetch` call throw. `test/tsconfig.json` type-checks the tests and `pnpm lint:tsc` runs it. Coverage thresholds are set in `vitest.config.mts`.
 - `Dockerfile`, `compose.yml`, `entrypoint.sh`: container runtime. The image sets `CONFIG_PATH`, `WATCH_MY_LISTS_PATH`, `MY_LIST_PATH` and `LOG_DIR` under `/data`.
 
 ## Runtime files and behavior
@@ -44,6 +47,7 @@ There is no test framework. Node.js is pinned in `.node-version` and pnpm in `pa
 - Use `Logger` and `Discord` from `@book000/node-utils`; do not use `console.log`.
 - HTTP uses the native `fetch`. Requests to `nvapi.nicovideo.jp` need the `X-Frontend-Id` / `X-Frontend-Version` headers.
 - Info logs start with an emoji (`🆕`, `🎥`) and the main error logs with `❌`; keep new messages consistent with these.
+- Tests stub `fetch` and `Discord`, use a temp dir for the config and state files (`CONFIG_PATH`, `WATCH_MY_LISTS_PATH`, `MY_LIST_PATH`), and never hit the live network or Discord. Do not test plain data classes, constants or library behavior.
 - Do not enable `skipLibCheck` in `tsconfig.json`.
 - Write JSDoc for functions and interfaces.
 - Commits follow [Conventional Commits](https://www.conventionalcommits.org/) and branches follow [Conventional Branch](https://conventional-branch.github.io) short form (`feat/...`, `fix/...`).
