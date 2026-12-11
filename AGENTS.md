@@ -11,15 +11,16 @@ Guidance for AI coding agents and contributors. `CLAUDE.md` imports this file, a
 
 ## Overview
 
-A TypeScript (Node.js, run with `tsx`) tool that fetches NicoNico video MyLists from `nvapi.nicovideo.jp` and posts a Discord embed for each video that has not been notified yet. It runs in Docker; `entrypoint.sh` loops `pnpm start` with a 10-minute sleep.
+A TypeScript (Node.js) tool that fetches NicoNico video MyLists from `nvapi.nicovideo.jp` and posts a Discord embed for each video that has not been notified yet. It runs in Docker, where the TypeScript is compiled in a builder stage and the image runs the compiled JavaScript with `node`; `entrypoint.sh` loops `node dist/main.js` with a 10-minute sleep.
 
 ## Commands
 
 ```bash
 pnpm install       # install dependencies (pnpm only; enforced by preinstall)
-pnpm start         # run src/main.ts once with tsx
-pnpm dev           # same, with tsx watch
-pnpm lint          # prettier --check src + eslint + tsc
+pnpm build         # compile src/ to dist/ with tsc
+pnpm start         # run dist/main.js once with node (run pnpm build first)
+pnpm dev           # run src/main.ts with tsx watch (development only)
+pnpm lint          # prettier --check src + eslint + tsc --noEmit (src and test)
 pnpm fix           # prettier --write src + eslint --fix
 pnpm test          # vitest run with coverage; thresholds are enforced
 ```
@@ -33,7 +34,7 @@ The test framework is Vitest. Node.js is pinned in `.node-version` and pnpm in `
 - `src/config.ts`: `NMVCConfiguration` validates `data/config.json` (`discord.token` + `discord.channelId`, or `discord.webhookUrl`).
 - `src/models/`: `NicoNicoMyList`, `NicoNicoMyListItem`, and the API response types (`response.ts`).
 - `test/`: Vitest tests (`*.test.ts`), synthetic MyList API responses in `test/fixtures/`, helpers in `test/helpers.ts`, and `test/setup.ts`, which makes any unstubbed `fetch` call throw. `test/tsconfig.json` type-checks the tests and `pnpm lint:tsc` runs it. Coverage thresholds are set in `vitest.config.mts`.
-- `Dockerfile`, `compose.yml`, `entrypoint.sh`: container runtime. The image sets `CONFIG_PATH`, `WATCH_MY_LISTS_PATH`, `MY_LIST_PATH` and `LOG_DIR` under `/data`.
+- `Dockerfile`, `compose.yml`, `entrypoint.sh`: container runtime. The `Dockerfile` builds `dist/` in a builder stage and installs production dependencies (`--prod`) in a separate stage; the runner has no `src/`, `tsx`, `typescript` or pnpm. The pnpm tag in the `Dockerfile` must equal `packageManager` in `package.json` (`test/dockerfile-pnpm.test.ts` checks this). Packages imported by `src/` belong in `dependencies`; build, lint and test tools stay in `devDependencies`. The image sets `CONFIG_PATH`, `WATCH_MY_LISTS_PATH`, `MY_LIST_PATH` and `LOG_DIR` under `/data`.
 
 ## Runtime files and behavior
 

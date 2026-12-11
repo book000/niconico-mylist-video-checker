@@ -11,6 +11,7 @@
     "allowJs": true,
     "checkJs": true,
     "incremental": true,
+    "tsBuildInfoFile": "./dist/.tsbuildinfo",
     "sourceMap": true,
     "declaration": true,
     "declarationMap": true,
