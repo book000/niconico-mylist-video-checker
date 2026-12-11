@@ -27,7 +27,7 @@
     "preinstall": "npx only-allow pnpm"
   },
   "devDependencies": {
-    "@book000/eslint-config": "1.18.13",
+    "@book000/eslint-config": "1.18.14",
     "@book000/node-utils": "1.27.11",
     "@types/node": "26.6.11",
     "@vitest/coverage-v8": "5.1.2",
